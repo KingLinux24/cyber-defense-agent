@@ -1,6 +1,4 @@
-Here's a comprehensive, detailed README for your cyber defense agent:
 
-```markdown
 # End-to-End Autonomous Cyber Defense Agent
 
 A production-grade, safe-by-design autonomous cyber defense system that detects security threats, makes intelligent decisions, and executes bounded response actions with full audit trails.
