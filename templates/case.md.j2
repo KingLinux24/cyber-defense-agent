@@ -1,0 +1,34 @@
+# {{ inc.incident_id }} — {{ inc.title }}
+
+Created: {{ inc.created_at }}
+Classification: {{ inc.classification }}
+Severity: {{ inc.severity }}
+Confidence: {{ inc.confidence }}
+
+## Entities
+- Users: {{ inc.entities.users }}
+- Hosts: {{ inc.entities.hosts }}
+- IPs: {{ inc.entities.ips }}
+- URLs: {{ inc.entities.urls }}
+
+## Signals
+{% for s in inc.signals %}
+- {{ s }}
+{% endfor %}
+
+## Summary
+{{ inc.summary }}
+
+## Recommended Actions
+{% for a in inc.recommended_actions %}
+- {{ a }}
+{% endfor %}
+
+## Planned / Executed Actions
+Approved: {{ inc.approved_actions }}
+Executed: {{ inc.executed_actions }}
+
+## Timeline
+{% for t in inc.timeline %}
+- {{ t.type }}: {{ t.data }}
+{% endfor %}

@@ -1,0 +1,50 @@
+{
+  "brute_force": {
+    "title": "Brute Force / Credential Stuffing",
+    "actions": [
+      "create_ticket",
+      "notify_security_channel",
+      "recommend_password_reset",
+      "recommend_block_ip",
+      "generate_ir_playbook"
+    ],
+    "recommended_actions_text": [
+      "Verify whether any successful authentication occurred after failures",
+      "Enforce MFA and reset credentials for impacted accounts",
+      "Apply rate limiting or IP blocking through approved channels",
+      "Monitor for suspicious post-login activity"
+    ]
+  },
+  "phishing_click": {
+    "title": "Phishing Click / Credential Exposure",
+    "actions": [
+      "create_ticket",
+      "notify_security_channel",
+      "request_user_confirmation",
+      "recommend_password_reset",
+      "generate_ir_playbook"
+    ],
+    "recommended_actions_text": [
+      "Collect the suspicious email/URL and preserve evidence",
+      "Revoke sessions and reset credentials if exposure is likely",
+      "Remove malicious rules or OAuth grants if present",
+      "Educate the user and monitor sign-in activity"
+    ]
+  },
+  "malware": {
+    "title": "Endpoint Malware Alert",
+    "actions": [
+      "create_ticket",
+      "notify_security_channel",
+      "recommend_isolate_host",
+      "enrich_ioc_offline",
+      "generate_ir_playbook"
+    ],
+    "recommended_actions_text": [
+      "Confirm detection details and affected host scope",
+      "Isolate host through approved IT workflow (with approval)",
+      "Collect EDR evidence and preserve artifacts",
+      "Search environment for related indicators"
+    ]
+  }
+}

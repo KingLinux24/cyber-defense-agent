@@ -1,0 +1,108 @@
+{
+  "incident_id": "INC-9086945",
+  "created_at": "2026-06-29T17:12:12.982255Z",
+  "title": "Phishing Click / Credential Exposure",
+  "classification": "phishing_click",
+  "severity": "high",
+  "confidence": 0.85,
+  "entities": {
+    "users": [
+      "bob"
+    ],
+    "ips": [],
+    "hosts": [],
+    "urls": [
+      "http://secure-paypal-login-update.com"
+    ]
+  },
+  "signals": [
+    "user_clicked_url"
+  ],
+  "summary": "Detected phishing_click based on signals: user_clicked_url.",
+  "recommended_actions": [
+    "Collect the suspicious email/URL and preserve evidence",
+    "Revoke sessions and reset credentials if exposure is likely",
+    "Remove malicious rules or OAuth grants if present",
+    "Educate the user and monitor sign-in activity"
+  ],
+  "approved_actions": [
+    "recommend_password_reset"
+  ],
+  "executed_actions": [
+    "create_ticket",
+    "notify_security_channel",
+    "request_user_confirmation",
+    "recommend_password_reset",
+    "generate_ir_playbook"
+  ],
+  "timeline": [
+    {
+      "type": "candidate",
+      "data": {
+        "candidate_type": "phishing_click",
+        "key": "bob|http://secure-paypal-login-update.com",
+        "metrics": {},
+        "entities": {
+          "users": [
+            "bob"
+          ],
+          "ips": [],
+          "hosts": [],
+          "urls": [
+            "http://secure-paypal-login-update.com"
+          ]
+        },
+        "signals": [
+          "user_clicked_url"
+        ]
+      }
+    },
+    {
+      "type": "decision",
+      "data": {
+        "severity": "high",
+        "confidence": 0.85
+      }
+    },
+    {
+      "type": "plan",
+      "data": [
+        {
+          "action": "create_ticket",
+          "requires_approval": false
+        },
+        {
+          "action": "notify_security_channel",
+          "requires_approval": false
+        },
+        {
+          "action": "request_user_confirmation",
+          "requires_approval": false
+        },
+        {
+          "action": "recommend_password_reset",
+          "requires_approval": true
+        },
+        {
+          "action": "generate_ir_playbook",
+          "requires_approval": false
+        }
+      ]
+    },
+    {
+      "type": "response",
+      "data": {
+        "executed": [
+          "create_ticket",
+          "notify_security_channel",
+          "request_user_confirmation",
+          "recommend_password_reset",
+          "generate_ir_playbook"
+        ],
+        "approved": [
+          "recommend_password_reset"
+        ]
+      }
+    }
+  ]
+}

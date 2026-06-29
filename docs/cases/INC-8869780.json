@@ -1,0 +1,104 @@
+{
+  "incident_id": "INC-8869780",
+  "created_at": "2026-06-29T17:12:12.990037Z",
+  "title": "Endpoint Malware Alert",
+  "classification": "malware",
+  "severity": "high",
+  "confidence": 0.9,
+  "entities": {
+    "users": [
+      "carol"
+    ],
+    "ips": [],
+    "hosts": [
+      "wkst-02"
+    ],
+    "urls": []
+  },
+  "signals": [
+    "endpoint_malware_alert"
+  ],
+  "summary": "Detected malware based on signals: endpoint_malware_alert.",
+  "recommended_actions": [
+    "Confirm detection details and affected host scope",
+    "Isolate host through approved IT workflow (with approval)",
+    "Collect EDR evidence and preserve artifacts",
+    "Search environment for related indicators"
+  ],
+  "approved_actions": [],
+  "executed_actions": [
+    "create_ticket",
+    "notify_security_channel",
+    "enrich_ioc_offline",
+    "generate_ir_playbook"
+  ],
+  "timeline": [
+    {
+      "type": "candidate",
+      "data": {
+        "candidate_type": "malware",
+        "key": "wkst-02|carol",
+        "metrics": {
+          "severity_hint": "high"
+        },
+        "entities": {
+          "users": [
+            "carol"
+          ],
+          "ips": [],
+          "hosts": [
+            "wkst-02"
+          ],
+          "urls": []
+        },
+        "signals": [
+          "endpoint_malware_alert"
+        ]
+      }
+    },
+    {
+      "type": "decision",
+      "data": {
+        "severity": "high",
+        "confidence": 0.9
+      }
+    },
+    {
+      "type": "plan",
+      "data": [
+        {
+          "action": "create_ticket",
+          "requires_approval": false
+        },
+        {
+          "action": "notify_security_channel",
+          "requires_approval": false
+        },
+        {
+          "action": "recommend_isolate_host",
+          "requires_approval": true
+        },
+        {
+          "action": "enrich_ioc_offline",
+          "requires_approval": false
+        },
+        {
+          "action": "generate_ir_playbook",
+          "requires_approval": false
+        }
+      ]
+    },
+    {
+      "type": "response",
+      "data": {
+        "executed": [
+          "create_ticket",
+          "notify_security_channel",
+          "enrich_ioc_offline",
+          "generate_ir_playbook"
+        ],
+        "approved": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "incident_id": "INC-7025921",
+  "created_at": "2026-06-29T17:12:12.955781Z",
+  "title": "Brute Force / Credential Stuffing",
+  "classification": "brute_force",
+  "severity": "high",
+  "confidence": 0.9,
+  "entities": {
+    "users": [
+      "bob"
+    ],
+    "ips": [
+      "10.0.1.11"
+    ],
+    "hosts": [],
+    "urls": []
+  },
+  "signals": [
+    "high_failures",
+    "success_after_failures"
+  ],
+  "summary": "Detected brute_force based on signals: high_failures, success_after_failures.",
+  "recommended_actions": [
+    "Verify whether any successful authentication occurred after failures",
+    "Enforce MFA and reset credentials for impacted accounts",
+    "Apply rate limiting or IP blocking through approved channels",
+    "Monitor for suspicious post-login activity"
+  ],
+  "approved_actions": [
+    "recommend_password_reset"
+  ],
+  "executed_actions": [
+    "create_ticket",
+    "notify_security_channel",
+    "recommend_password_reset",
+    "generate_ir_playbook"
+  ],
+  "timeline": [
+    {
+      "type": "candidate",
+      "data": {
+        "candidate_type": "brute_force",
+        "key": "bob|10.0.1.11",
+        "metrics": {
+          "failures": 39,
+          "successes": 57
+        },
+        "entities": {
+          "users": [
+            "bob"
+          ],
+          "ips": [
+            "10.0.1.11"
+          ],
+          "hosts": [],
+          "urls": []
+        },
+        "signals": [
+          "high_failures",
+          "success_after_failures"
+        ]
+      }
+    },
+    {
+      "type": "decision",
+      "data": {
+        "severity": "high",
+        "confidence": 0.9
+      }
+    },
+    {
+      "type": "plan",
+      "data": [
+        {
+          "action": "create_ticket",
+          "requires_approval": false
+        },
+        {
+          "action": "notify_security_channel",
+          "requires_approval": false
+        },
+        {
+          "action": "recommend_password_reset",
+          "requires_approval": true
+        },
+        {
+          "action": "recommend_block_ip",
+          "requires_approval": true
+        },
+        {
+          "action": "generate_ir_playbook",
+          "requires_approval": false
+        }
+      ]
+    },
+    {
+      "type": "response",
+      "data": {
+        "executed": [
+          "create_ticket",
+          "notify_security_channel",
+          "recommend_password_reset",
+          "generate_ir_playbook"
+        ],
+        "approved": [
+          "recommend_password_reset"
+        ]
+      }
+    }
+  ]
+}

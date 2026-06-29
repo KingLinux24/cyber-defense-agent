@@ -1,0 +1,25 @@
+{
+  "allowed_actions": [
+    "create_ticket",
+    "notify_security_channel",
+    "enrich_ioc_offline",
+    "request_user_confirmation",
+    "recommend_block_ip",
+    "recommend_password_reset",
+    "recommend_isolate_host",
+    "generate_ir_playbook"
+  ],
+  "requires_approval": [
+    "recommend_block_ip",
+    "recommend_password_reset",
+    "recommend_isolate_host"
+  ],
+  "forbidden_actions": [
+    "delete_data",
+    "run_remote_commands",
+    "disable_accounts",
+    "deploy_payloads",
+    "scan_external_targets",
+    "exfiltrate_data"
+  ]
+}
